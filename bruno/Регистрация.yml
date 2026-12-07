@@ -1,0 +1,25 @@
+info:
+  name: Регистрация
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{host}}/register"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "ramazan",
+        "email": "{{test_email}}",
+        "password": "{{test_password}}",
+        "password_confirmation": "{{test_password}}"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

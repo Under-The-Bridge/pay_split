@@ -1,0 +1,10 @@
+name: PaySplit
+variables:
+  - name: host
+    value: http://127.0.0.1:8000/api
+  - name: test_email
+    value: tester@example.test
+  - name: test_password
+    value: ""
+  - name: api_token
+    value: ""

@@ -1,0 +1,24 @@
+info:
+  name: Редактирование группы
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{host}}/groups/3"
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Норм ние",
+        "color": "#ffffff",
+        "user_id": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
