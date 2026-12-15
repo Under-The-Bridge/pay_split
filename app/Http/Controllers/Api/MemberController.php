@@ -24,8 +24,23 @@ class MemberController extends Controller
             "user_id" => "required|exists:users,id",
             "group_id" => "required|exists:groups,id",
         ]);
+        $check = Member::where("user_id", $validate["user_id"])
+            ->where("group_id", $validate["group_id"])
+            ->exists();
+        if ($check) {
+            return response()->json(
+                [
+                    "message" => "Неа, челик уже в этой группе броу",
+                ],
+                409,
+            );
+        }
         Member::create($validate);
-        return response()->noContent();
+        $group = Group::with("owner", "members")->findOrFail(
+            $validate["group_id"],
+        );
+
+        return new GroupResource($group);
     }
 
     /**
@@ -47,10 +62,14 @@ class MemberController extends Controller
             "user_id" => "required|exists:users,id",
             "group_id" => "required|exists:groups,id",
         ]);
-        Member::where("user_id", $validate['user_id'])
-            ->where("group_id", $validate['group_id'])
+        Member::where("user_id", $validate["user_id"])
+            ->where("group_id", $validate["group_id"])
             ->firstOrFail()
             ->delete();
-        return response()->noContent();
+        $group = Group::with("owner", "members")->findOrFail(
+            $validate["group_id"],
+        );
+
+        return new GroupResource($group);
     }
 }
