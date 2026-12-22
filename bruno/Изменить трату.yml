@@ -1,0 +1,28 @@
+info:
+  name: Изменить трату
+  type: http
+  seq: 16
+
+http:
+  method: PUT
+  url: "{{host}}/groups/6/expenses/5"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Такси",
+        "amount": "250.50"
+      }
+  auth:
+    type: bearer
+    token: ""
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

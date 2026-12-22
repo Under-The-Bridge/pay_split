@@ -1,21 +1,23 @@
 info:
-  name: Добавление участиника группы
+  name: Добавление участника группы
   type: http
-  seq: 10
+  seq: 12
 
 http:
   method: POST
-  url: "{{host}}/members"
+  url: "{{host}}/groups/87/members"
+  headers:
+    - name: Accept
+      value: application/json
   body:
     type: json
     data: |-
       {
-        "user_id": 10,
-        "group_id": 3
+        "user_id": 166
       }
   auth:
     type: bearer
-    token: "{{api_token}}"
+    token: ""
 
 settings:
   encodeUrl: true

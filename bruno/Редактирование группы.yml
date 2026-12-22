@@ -1,20 +1,24 @@
 info:
   name: Редактирование группы
   type: http
-  seq: 4
+  seq: 15
 
 http:
   method: PUT
-  url: "{{host}}/groups/3"
+  url: "{{host}}/groups/6"
+  headers:
+    - name: Accept
+      value: application/json
   body:
     type: json
     data: |-
       {
-        "title": "Норм ние",
-        "color": "#ffffff",
-        "user_id": 1
+        "name": "Норм ние",
+        "color": "#ffffff"
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: ""
 
 settings:
   encodeUrl: true

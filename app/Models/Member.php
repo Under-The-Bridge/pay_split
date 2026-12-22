@@ -11,5 +11,16 @@ class Member extends Model
         'group_id'
     ];
 
-    protected $table = "members";
+    protected $table = "group_members";
+
+    public function group()
+    {
+        return $this->belongsTo(Group::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
 }

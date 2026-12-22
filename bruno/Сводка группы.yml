@@ -1,0 +1,21 @@
+info:
+  name: Сводка группы
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{host}}/groups/69/summary"
+  headers:
+    - name: Accept
+      value: application/json
+  auth:
+    type: bearer
+    token: ""
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -14,12 +14,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo(fn (Request $request) =>
-            $request->routeIs('api.user', 'api.logout') ? null : route('login')
+            $request->is('api/*') ? null : url('/')
         );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->routeIs('api.register', 'api.login', 'api.user', 'api.logout')
+            fn (Request $request) => $request->is('api/*')
                 || $request->expectsJson()
         );
     })->create();

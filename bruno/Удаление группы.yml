@@ -1,12 +1,17 @@
 info:
   name: Удаление группы
   type: http
-  seq: 5
+  seq: 19
 
 http:
   method: DELETE
-  url: "{{host}}/groups/1"
-  auth: inherit
+  url: "{{host}}/groups/6"
+  headers:
+    - name: Accept
+      value: application/json
+  auth:
+    type: bearer
+    token: ""
 
 settings:
   encodeUrl: true

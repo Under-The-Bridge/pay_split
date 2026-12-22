@@ -1,19 +1,22 @@
 info:
   name: Регистрация
   type: http
-  seq: 6
+  seq: 8
 
 http:
   method: POST
   url: "{{host}}/register"
+  headers:
+    - name: Accept
+      value: application/json
   body:
     type: json
     data: |-
       {
-        "name": "ramazan",
-        "email": "{{test_email}}",
-        "password": "{{test_password}}",
-        "password_confirmation": "{{test_password}}"
+        "name": "Demo",
+        "email": "demo@example.test",
+        "password": "example1234",
+        "password_confirmation": "example1234"
       }
   auth: inherit
 

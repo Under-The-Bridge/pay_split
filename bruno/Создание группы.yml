@@ -1,21 +1,24 @@
 info:
   name: Создание группы
   type: http
-  seq: 3
+  seq: 11
 
 http:
   method: POST
   url: "{{host}}/groups"
+  headers:
+    - name: Accept
+      value: application/json
   body:
     type: json
     data: |-
       {
-        "title": "qweqwe",
+        "name": "др Боба",
         "color": "#ffffff"
       }
   auth:
     type: bearer
-    token: "{{api_token}}"
+    token: ""
 
 settings:
   encodeUrl: true

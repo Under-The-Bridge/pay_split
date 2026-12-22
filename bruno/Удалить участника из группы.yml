@@ -1,21 +1,17 @@
 info:
   name: Удалить участника из группы
   type: http
-  seq: 11
+  seq: 18
 
 http:
   method: DELETE
-  url: "{{host}}/members"
-  body:
-    type: json
-    data: |-
-      {
-        "user_id": 10,
-        "group_id": 3
-      }
+  url: "{{host}}/groups/6/members/10"
+  headers:
+    - name: Accept
+      value: application/json
   auth:
     type: bearer
-    token: "{{api_token}}"
+    token: ""
 
 settings:
   encodeUrl: true

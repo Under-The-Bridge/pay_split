@@ -6,17 +6,20 @@ use App\Http\Controllers\Api\MemberController;
 use App\Http\Controllers\Api\ExpenseController;
 use Illuminate\Support\Facades\Route;
 
-
-Route::middleware('throttle:10,1')->group(function () {
-    Route::post('/register', [AuthController::class, 'register'])->name('api.register');
-    Route::post('/login', [AuthController::class, 'login'])->name('api.login');
-});
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/user', [AuthController::class, 'user'])->name('api.user');
-    Route::post('/logout', [AuthController::class, 'logout'])->name('api.logout');
+    Route::get('/user', [AuthController::class, 'user']);
+    Route::post('/logout', [AuthController::class, 'logout']);
     Route::apiResource('groups', GroupController::class);
-    Route::apiResource('members', MemberController::class);
-    Route::delete('/members', [MemberController::class,'destroy']);
-    Route::post('groups/{group}/expenses', [ExpenseController::class, 'store']);
+    Route::post('/groups/{id}/members', [MemberController::class, 'store']);
+    Route::delete('/groups/{id}/members/{userId}', [MemberController::class, 'destroy']);
+    Route::get('/groups/{id}/expenses', [ExpenseController::class, 'index']);
+    Route::post('/groups/{id}/expenses', [ExpenseController::class, 'store']);
+    Route::get('/groups/{id}/expenses/{expenseId}', [ExpenseController::class, 'show']);
+    Route::put('/groups/{id}/expenses/{expenseId}', [ExpenseController::class, 'update']);
+    Route::delete('/groups/{id}/expenses/{expenseId}', [ExpenseController::class, 'destroy']);
+    Route::get('/groups/{id}/debts', [GroupController::class, 'debts']);
+    Route::get('/groups/{id}/summary', [GroupController::class, 'summary']);
 });

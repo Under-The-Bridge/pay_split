@@ -1,18 +1,21 @@
 info:
   name: Вход
   type: http
-  seq: 7
+  seq: 9
 
 http:
   method: POST
   url: "{{host}}/login"
+  headers:
+    - name: Accept
+      value: application/json
   body:
     type: json
     data: |-
       
       {
-        "email": "{{test_email}}",
-        "password": "{{test_password}}"
+        "email": "demo@example.test",
+        "password": "example1234"
       }
   auth: inherit
 

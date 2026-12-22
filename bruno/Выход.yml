@@ -1,12 +1,17 @@
 info:
   name: Выход
   type: http
-  seq: 9
+  seq: 10
 
 http:
   method: POST
   url: "{{host}}/logout"
-  auth: inherit
+  headers:
+    - name: Accept
+      value: application/json
+  auth:
+    type: bearer
+    token: ""
 
 settings:
   encodeUrl: true

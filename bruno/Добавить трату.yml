@@ -1,0 +1,28 @@
+info:
+  name: Добавить трату
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{host}}/groups/87/expenses"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Кофе",
+        "amount": "300.00"
+      }
+  auth:
+    type: bearer
+    token: ""
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -17,12 +17,10 @@ class GroupResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'title' => $this->title,
+            'name' => $this->name,
             'color' => $this->color,
             'owner' => new MemberResource($this->whenLoaded("owner")),
             'members' => MemberResource::collection($this->whenLoaded("members")),
-            'member_count' => MemberResource::collection($this->whenLoaded("members"))->count(),
-            'created_at' => $this->created_at
         ];
     }
 }

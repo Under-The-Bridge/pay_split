@@ -51,10 +51,10 @@ class User extends Authenticatable
 
     public function groups()
     {
-        return $this->belongsToMany(Group::class, "member");
+        return $this->belongsToMany(Group::class, "group_members");
     }
 
     public function ownerGroup(){
-        return $this->hasMany(Group::class, "user_id");
+        return $this->hasMany(Group::class, "owner_id");
     }
 }
